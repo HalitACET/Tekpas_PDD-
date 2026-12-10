@@ -61,6 +61,8 @@ function PublishFlow({ batch, score, onClose }: { batch: BatchResponse; score: S
   const preview = usePassportPreview(batch.id);
   const translations = usePassportTranslations(batch.id);
   const [published, setPublished] = useState<PassportVersion>();
+  // Taken when publishing: afterwards the batch is refetched and its passport is the new version itself.
+  const [superseded, setSuperseded] = useState<number>();
 
   const previous = batch.passport && !batch.passport.withdrawn ? batch.passport.version : undefined;
   const version = (batch.passport?.version ?? 0) + 1;
@@ -78,7 +80,7 @@ function PublishFlow({ batch, score, onClose }: { batch: BatchResponse; score: S
           </DialogTitle>
           <DialogDescription className="text-[13px] leading-normal">
             {t("successBody", { version: published.version })}
-            {previous ? t("successSuperseded", { previous }) : ""}
+            {superseded ? t("successSuperseded", { previous: superseded }) : ""}
           </DialogDescription>
         </div>
         <div className="pt-4">
@@ -114,7 +116,13 @@ function PublishFlow({ batch, score, onClose }: { batch: BatchResponse; score: S
     (w) => !issues.data || (w.code !== "CERTIFICATE_EXPIRING" && w.code !== "ISSUE_WARNINGS"),
   );
   const blockedByIssues = blocked && blockersOf(error).some((b) => b.code === "ISSUES_OPEN");
-  const run = () => publish.mutate(undefined, { onSuccess: setPublished });
+  const run = () =>
+    publish.mutate(undefined, {
+      onSuccess: (version) => {
+        setSuperseded(previous);
+        setPublished(version);
+      },
+    });
 
   return (
     <>
