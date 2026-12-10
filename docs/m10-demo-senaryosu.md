@@ -10,7 +10,7 @@ Arden'e gösterilecek 5 dakikalık akış: her adımda ne gösterileceği, ne s�
 | --- | --- | --- | --- |
 | 0:00–0:40 | **Görevler** | Süresi yaklaşan sertifika (Uludağ Boya, OEKO-TEX, 20 gün), onay bekleyen kumaş verisi, tedarikçisi atanmamış adımlar | "Üreticinin sabah açtığı ekran: tedarik zincirinde kimden ne bekleniyor." |
 | 0:40–1:50 | **KP-2026-0915-A** (parti 3) → Kumaş adımı → GOTS belgesi | Tedarikçinin linkten gönderdiği veriler; AI'ın okuduğu sertifika: alanlar sarı, güven %60–75. "Doğru" ile alanlar onaylanır, ardından belge ve adım onaylanır; uyum skoru yükselir. | "Tedarikçi giriş yapmaz, WhatsApp'tan gelen linkle doldurur. AI önerir, insan onaylar. Onaylanmadan hiçbir değer asıl alana yazılmaz." |
-| 1:50–2:40 | **KP-2026-0929-A** (parti 4) → Uyarılar | LIF-01: kumaşta %95 organik pamuk / %5 elastan, etiket %100. Yayın kilitli. "Düzeltme iste" → hazır gerekçe → WhatsApp mesajı "Merhaba Selin Arslan, …" | "Tutarlılık kontrolü yayından önce yakalar. Düzeltme talebi tedarikçiye adıyla, tek dokunuşla gider." |
+| 1:50–2:40 | **KP-2026-0929-A** (parti 4) → Uyarılar | LIF-01: kumaşta %95 organik pamuk / %5 elastan, etiket %100. Yayın kilitli. Kartta "Düzeltme iste" → kumaş adımı düzeltme formuyla açılır (veri onaylanmış olsa da yayından önce geri gönderilebilir) → hazır gerekçe "Lif oranı uyuşmuyor" → **Düzeltme talebini gönder** → bağlantı penceresi kendiliğinden açılır, WhatsApp mesajı "Merhaba Selin, …" | "Tutarlılık kontrolü yayından önce yakalar. Düzeltme talebi tedarikçiye adıyla, tek dokunuşla gider." |
 | 2:40–3:40 | **KP-2026-0922-A** (parti 2) | Skor %100, "Yayına hazır". Önizle → **Pasaportu yayınla** → QR kodu | "Bütün adımlar ve sertifikalar onaylı. Pasaport GS1 Digital Link ile yayında; yayından sonra değişmez, değişiklik yeni sürüm olur." |
 | 3:40–4:30 | **Telefon** | Ekrandaki QR okutulur → herkese açık pasaport; TR/EN/DE geçişi; izlenebilirlik adımları | "Tüketici ya da denetçi uygulama indirmeden açar. AB'nin dijital ürün pasaportu bu biçimde." |
 | 4:30–5:00 | **KP-2026-0918-A** (parti 5) | Zincir kurulmuş, boyahane ve dikim için "Tedarikçi ata" | "Yeni partide zincir burada kuruluyor. Ürün listesi ERP'den Excel şablonuyla toplu gelebilir (İçe aktarma)." |
@@ -27,6 +27,7 @@ Arden'e gösterilecek 5 dakikalık akış: her adımda ne gösterileceği, ne s�
 | Telefon QR'ı okumaz | Pasaport bağlantısı ikinci sekmede açık tutulur: `…/01/02012345000018/10/KP-2026-0901-A`. |
 | İnternet yavaş | Her liste ve form yükleniyor durumunu gösterir. Belge önizlemesi PDF'i indirir (1 KB'lık sentetik dosya). Prova Slow 4G ile yapılır (§3). |
 | AI okuması (telefon fotoğrafı) gecikir veya kapalıdır | 20 sn sonra "Okuma uzun sürüyor" ve "Alanları elle gir" çıkar. Ya da hazır okunmuş GOTS belgesi (parti 3) gösterilir. |
+| Davet bağlantısı aynı tarayıcıda açılır | Yönetici oturumu açıkken "Panele giriş yap" yöneticinin paneline düşer. Davet bağlantısını gizli pencerede açın. |
 | WhatsApp açılmaz (bilgisayarda kurulu değil) | "Linki kopyala" ile bağlantı gösterilir; mesaj metni pencerede zaten görünüyor. |
 
 ## 3. Prova

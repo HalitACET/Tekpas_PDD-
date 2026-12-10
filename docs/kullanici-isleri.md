@@ -80,6 +80,11 @@ Bu bilgisayardan Vercel ve Render'a TLS bağlantısı kurulamıyor (curl, PowerS
 Senaryo ve kontrol listesi: `docs/m10-demo-senaryosu.md`.
 
 - [ ] **Prova:** senaryoyu yerelde bir kez baştan sona deneyin. Chrome geliştirici araçlarında Network → "Slow 4G" ile de bir kez. Prova yerelde, çünkü canlıda yayınlanan pasaport geri alınamaz (§3).
+- [ ] **Sunum öncesi son kontrol (10 Aralık uçtan uca testinden):** canlıda parti 4'ün (KP-2026-0929-A) kumaş adımı "Onaylandı" görünür; LIF-01 kartındaki **Düzeltme iste** artık kumaş panelini düzeltme formuyla açar. Gönderince adım "Reddedildi" olur ve yeni bağlantıyla WhatsApp mesajı ("Merhaba Selin, …") kendiliğinden açılır. Bu adım canlı veride kalıcıdır; ikinci gösterim için senaryo sürümünü artırmam gerekir (aşağıdaki "sıfırlama" kararı).
+- [ ] **Sunumda dikkat:**
+  - Sol menüde **Belgeler** ve **Ayarlar** artık yok; ikisi de henüz yapılmamış boş çerçeveydi. Belgeler parti adımlarının panelinde görünüyor. Sorulursa "şirket geneli belge listesi ve ayarlar bir sonraki adım" denebilir.
+  - Davet bağlantısını göstereceksen **gizli pencerede** aç; yönetici oturumu açık tarayıcıda "Panele giriş yap" yöneticinin paneline gider.
+  - Parti sayfasındaki **Belgeler** sekmesi gri ("Henüz yok"); tıklanmaz, normal.
 - [ ] **Demo günü, bir gün önce:**
   - cron-job.org'daki uyandırma görevini 7/24'e alın (`docs/DEPLOY.md` §6).
   - Supabase panelini açın; ücretsiz proje 7 gün etkinliksiz kalırsa duraklıyor.
