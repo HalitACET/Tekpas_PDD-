@@ -16,15 +16,27 @@ export interface NavGroup {
 
 const item = (key: PageKey, icon: LucideIcon): NavItem => ({ key, href: `/${key}`, icon });
 
-/** Menu of design G; the tasks item shows the open task count (TasksBadge, v0.4 48a). */
-export const NAV: NavGroup[] = [
+/** The pages of design G; the tasks item shows the open task count (TasksBadge, v0.4 48a). */
+const PAGES: NavGroup[] = [
   { items: [item("tasks", Inbox)] },
   { title: "passport", items: [item("products", Package), item("batches", Layers)] },
   { title: "supplyChain", items: [item("suppliers", Factory), item("documents", FileText), item("imports", Upload)] },
   { title: "admin", items: [item("users", Users), item("audit", History), item("settings", SlidersHorizontal)] },
 ];
 
-export const PAGE_KEYS: PageKey[] = NAV.flatMap((group) => group.items.map((i) => i.key));
+/**
+ * Still design G's empty frame: the company-wide document list and the settings are not built yet (a step's
+ * documents are in its panel). Out of the menu until they are; the address still opens the frame.
+ */
+export const UNFINISHED_PAGES: readonly PageKey[] = ["documents", "settings"];
+
+/** The menu: the pages that are built. */
+export const NAV: NavGroup[] = PAGES.map((group) => ({
+  ...group,
+  items: group.items.filter((i) => !UNFINISHED_PAGES.includes(i.key)),
+}));
+
+export const PAGE_KEYS: PageKey[] = PAGES.flatMap((group) => group.items.map((i) => i.key));
 
 export function pageKeyFromPath(pathname: string): PageKey | undefined {
   const first = pathname.split("/")[1];

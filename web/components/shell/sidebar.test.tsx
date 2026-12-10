@@ -16,8 +16,12 @@ describe("Sidebar", () => {
     renderWithIntl(<Sidebar collapsed={false} onToggle={() => {}} />);
 
     const nav = screen.getByRole("navigation", { name: "Ana menü" });
-    for (const label of ["Görevler", "Ürünler", "Partiler", "Tedarikçiler", "Belgeler", "İçe aktarma", "Kullanıcılar", "Ayarlar"]) {
+    for (const label of ["Görevler", "Ürünler", "Partiler", "Tedarikçiler", "İçe aktarma", "Kullanıcılar", "Denetim izi"]) {
       expect(nav).toContainElement(screen.getByRole("link", { name: label }));
+    }
+    // Pages that are still empty frames stay out of the menu.
+    for (const label of ["Belgeler", "Ayarlar"]) {
+      expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
     }
     expect(screen.getByRole("link", { name: "Partiler" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Ürünler" })).not.toHaveAttribute("aria-current");

@@ -523,6 +523,42 @@ class DataRequestApiTest {
         }
 
         @Test
+        void approvedDataCanBeSentBackForACorrectionUntilTheBatchIsPublished() {
+            Setup s = submitted();
+            assertThat(fixtures.post(s.tenant(), "/api/v1/steps/" + s.yarnStep() + "/approve", Map.of())).hasStatusOk();
+
+            // LIF-01 found a mismatch in approved data: the supplier corrects it through a new link.
+            MvcTestResult rejected = fixtures.post(s.tenant(), "/api/v1/steps/" + s.yarnStep() + "/reject",
+                    Map.of("reason", "Lif oranı uyuşmuyor.", "fields", List.of("fiberComposition")));
+
+            assertThat(rejected).hasStatusOk();
+            JsonNode yarn = stepNode(fixtures.body(rejected), "YARN");
+            assertThat(yarn.path("status").asString()).isEqualTo("REJECTED");
+            assertThat(yarn.path("approvedAt").isNull()).isTrue();
+            String token = token(s.tenant(), s.yarnStep());
+            assertThat(fixtures.body(open(token)).path("rejection").path("reason").asString())
+                    .isEqualTo("Lif oranı uyuşmuyor.");
+        }
+
+        @Test
+        void approvedDataOfAPublishedBatchOrTheFibreStepIsNotSentBack() {
+            Setup s = submitted();
+            fixtures.post(s.tenant(), "/api/v1/steps/" + s.yarnStep() + "/approve", Map.of());
+            jdbc.update("UPDATE supply_step SET status = 'APPROVED' WHERE id = ?::uuid", s.fiberStep());
+            Map<String, Object> body = Map.of("reason", "Kontrol edin.");
+
+            MvcTestResult fiber = fixtures.post(s.tenant(), "/api/v1/steps/" + s.fiberStep() + "/reject", body);
+            assertThat(fiber).hasStatus(409);
+            assertThat(fixtures.body(fiber).path("reason").asString()).isEqualTo("STEP_NOT_SUBMITTED");
+
+            jdbc.update("UPDATE batch SET status = 'PUBLISHED' WHERE id = ?::uuid", s.batchId());
+            MvcTestResult published = fixtures.post(s.tenant(), "/api/v1/steps/" + s.yarnStep() + "/reject", body);
+            assertThat(published).hasStatus(409);
+            assertThat(fixtures.body(published).path("reason").asString()).isEqualTo("BATCH_PUBLISHED");
+            assertThat(stepNode(chain(s.tenant(), s.batchId()), "YARN").path("status").asString()).isEqualTo("APPROVED");
+        }
+
+        @Test
         void theBatchIsReadyOnceEveryStepIsApproved() {
             Setup s = submitted();
             jdbc.update("UPDATE supply_step SET status = 'APPROVED' WHERE batch_id = ?::uuid AND id <> ?::uuid",

@@ -117,12 +117,14 @@ public class ChainController {
     @PostMapping(path = "/steps/{id}/reject", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ReviewAccess
     @Operation(operationId = "rejectStep", summary = "Ask the supplier for a correction",
-            description = "SUBMITTED → REJECTED with the reason and the fields to mark; then a new link is sent.")
+            description = "SUBMITTED → REJECTED with the reason and the fields to mark; then a new link is sent. "
+                    + "Approved data can be sent back too (a check found a mismatch) until the batch is published.")
     @ApiResponse(responseCode = "200", description = "The chain after the rejection")
     @ApiResponse(responseCode = "400", description = "No reason, or a field the step type does not have (fields)")
     @ApiResponse(responseCode = "403", description = "Only OWNER and ADMIN review steps")
     @ApiResponse(responseCode = "404", description = "No such step in this company")
-    @ApiResponse(responseCode = "409", description = "The step is not submitted (reason STEP_NOT_SUBMITTED)")
+    @ApiResponse(responseCode = "409", description = "The step is neither submitted nor approved, or is the fibre "
+            + "step (reason STEP_NOT_SUBMITTED); the batch is published (BATCH_PUBLISHED)")
     public ChainResponse rejectStep(@PathVariable UUID id, @Valid @RequestBody StepRejectRequest request) {
         UUID batchId = review.reject(currentUser.companyId(), currentUser.userId(), id, request);
         return service.chain(currentUser.companyId(), batchId);
