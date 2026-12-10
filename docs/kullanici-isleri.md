@@ -80,6 +80,7 @@ Bu bilgisayardan Vercel ve Render'a TLS bağlantısı kurulamıyor (curl, PowerS
 Senaryo ve kontrol listesi: `docs/m10-demo-senaryosu.md`.
 
 - [ ] **Prova:** senaryoyu yerelde bir kez baştan sona deneyin. Chrome geliştirici araçlarında Network → "Slow 4G" ile de bir kez. Prova yerelde, çünkü canlıda yayınlanan pasaport geri alınamaz (§3).
+- [ ] **Demo verisi 10 Aralık'ta yeniden kuruldu (senaryo sürüm 2):** sürüm 1'deki Uludağ Boya sertifikası 10 Kasım'da bittiği için parti 2 yayınlanamıyordu. Deploy'dan sonra canlıda giriş yapıp bakın: parti 2 (KP-2026-0922-A) "Yayına hazır" ve skor %100, Görevler'de "süresi yaklaşan sertifika · 20 gün", parti 4'te LIF-01 açık. Biri farklıysa bana söyleyin.
 - [ ] **Sunum öncesi son kontrol (10 Aralık uçtan uca testinden):** canlıda parti 4'ün (KP-2026-0929-A) kumaş adımı "Onaylandı" görünür; LIF-01 kartındaki **Düzeltme iste** artık kumaş panelini düzeltme formuyla açar. Gönderince adım "Reddedildi" olur ve yeni bağlantıyla WhatsApp mesajı ("Merhaba Selin, …") kendiliğinden açılır. Bu adım canlı veride kalıcıdır; ikinci gösterim için senaryo sürümünü artırmam gerekir (aşağıdaki "sıfırlama" kararı).
 - [ ] **Sunumda dikkat:**
   - Sol menüde **Belgeler** ve **Ayarlar** artık yok; ikisi de henüz yapılmamış boş çerçeveydi. Belgeler parti adımlarının panelinde görünüyor. Sorulursa "şirket geneli belge listesi ve ayarlar bir sonraki adım" denebilir.

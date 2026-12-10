@@ -44,8 +44,12 @@ class DemoScenario {
 
     private static final Logger log = LoggerFactory.getLogger(DemoScenario.class);
 
-    /** Raise it to apply a changed scenario on the next start (batches with a passport stay as they are). */
-    static final int VERSION = 1;
+    /**
+     * Raise it to apply the scenario again on the next start (batches with a passport stay as they are). Its dates
+     * count from the day it is applied: the dyehouse certificate ends 20 days later, and once it has ended batch 2
+     * can no longer be published. Version 2: applied again for the final demo (December 2026).
+     */
+    static final int VERSION = 2;
     static final UUID ADMIN = UUID.fromString("10000000-0000-0000-0000-000000000001");
     static final ZoneId ZONE = ZoneId.of("Europe/Istanbul");
 

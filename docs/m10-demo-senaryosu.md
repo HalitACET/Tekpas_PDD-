@@ -57,6 +57,7 @@ Arden'e gösterilecek 5 dakikalık akış: her adımda ne gösterileceği, ne s�
 ## 5. Açık karar: demodan sonra sıfırlama
 
 - **Bugün:** `DemoScenario.VERSION` artırılıp deploy edilirse senaryo yeniden uygulanır. Ama yalnızca **pasaportu olmayan** partilere: parti 2 demoda yayınlandıysa yayınlı kalır.
+- **Tarihler:** senaryonun tarihleri uygulandığı günden sayılır. Uludağ Boya'nın OEKO-TEX sertifikası 20 gün sonra biter; bittikten sonra parti 2 yayınlanamaz (süresi dolmuş sertifika yayın engeli). Ekim'de uygulanan sürüm 1'in sertifikası 10 Kasım'da bitmişti; bu yüzden 10 Aralık'ta sürüm 2'ye geçildi. Yeni bir gösterim 20 günden sonraysa sürüm yeniden artırılır.
 - **Seçenekler:**
   1. Her demo için yeni bir "yayına hazır" parti. Senaryo sürüm 2, örneğin KP-2026-0922-B. Kod küçük; her gösterim bir deploy ister.
   2. OWNER'ın tetiklediği bir "demo sıfırla" ucu (m10-plan karar 3). Bu da yayınlanmış pasaportu geri alamaz, yalnızca yeni partiyi açar. Arayüz gerekirse tasarım ister.
