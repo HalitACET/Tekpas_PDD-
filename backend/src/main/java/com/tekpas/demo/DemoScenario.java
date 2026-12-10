@@ -271,6 +271,8 @@ class DemoScenario {
         UUID id = UUID.fromString(String.format("50000000-0000-0000-0000-0000000000%d%d", batchNumber, stepNumber));
         byte[] pdf = pdf(cert);
         String key = "docs/" + DemoDataSeeder.NILUFER + "/" + id;
+        // The key is the scenario's own: a database reset over kept storage leaves the old object behind.
+        storage.delete(key);
         storage.put(key, pdf, "application/pdf");
         String name = cert.docType().toLowerCase().replace('_', '-') + "-" + cert.certNo().replace(' ', '-') + ".pdf";
         if (cert.confirmed()) {

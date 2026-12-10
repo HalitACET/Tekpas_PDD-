@@ -32,6 +32,9 @@ class DemoDataSeederTest {
     @Autowired
     JdbcTemplate jdbc;
 
+    @Autowired
+    DemoScenario scenario;
+
     @Test
     void demoOwnerLogsInWithDemoPassword() {
         MvcTestResult result = fixtures.loginRequest("admin@nilufergiyim.example", DEMO_PASSWORD, ClientType.WEB);
@@ -192,6 +195,20 @@ class DemoDataSeederTest {
         assertThat(jdbc.queryForObject("SELECT (data->>'gsm')::int FROM supply_step WHERE id = ?", Integer.class, fabric))
                 .isEqualTo(220);
         jdbc.update("UPDATE supply_step SET data = jsonb_set(data, '{gsm}', '210') WHERE id = ?", fabric);
+    }
+
+    @Test
+    void theScenarioIsAppliedAgainOverStorageAResetDatabaseLeftBehind() {
+        UUID gots = UUID.fromString("50000000-0000-0000-0000-000000000033");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM document WHERE id = ?", Integer.class, gots)).isEqualTo(1);
+        // A fresh database: the scenario's rows are gone, its stored certificate is not.
+        jdbc.update("DELETE FROM document WHERE id = ?", gots);
+        jdbc.update("DELETE FROM demo_scenario");
+
+        scenario.applyIfNeeded();
+
+        assertThat(jdbc.queryForList("SELECT version FROM demo_scenario", Integer.class)).contains(DemoScenario.VERSION);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM document WHERE id = ?", Integer.class, gots)).isEqualTo(1);
     }
 
     @Test
