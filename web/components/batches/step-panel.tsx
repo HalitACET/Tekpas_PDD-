@@ -71,7 +71,10 @@ export function StepPanel({
   reviewer: boolean;
   /** OWNER, ADMIN and EDITOR send links and enter the origin. */
   canWrite: boolean;
-  /** Open "Veri talep et" at once (from the tasks page). */
+  /**
+   * Open "Veri talep et" at once (from the tasks page); on data already sent, "Düzeltme iste" (an alert's
+   * link).
+   */
   requestOnOpen?: boolean;
 }) {
   const t = useTranslations("batches.chain.panel");
@@ -82,13 +85,17 @@ export function StepPanel({
   const fiber = step.stepType === "FIBER";
   const name = step.supplier?.name ?? (step.data.fiberType ? tFiber(step.data.fiberType) : tChain("originMissing"));
   const city = step.supplier ? step.supplier.city : step.data.originRegion;
+  const canRequest = !!step.supplier && (step.status === "PENDING" || step.status === "REJECTED");
+  const submitted = step.status === "SUBMITTED";
+  // A check (LIF-01) can find a mismatch in approved data too: until the batch is published it goes back.
+  const fixable = submitted || (step.status === "APPROVED" && !batch.published);
+  // From an alert on sent data the correction form opens first; once it is sent the step is REJECTED and the
+  // request dialog follows with the new link and its WhatsApp message.
   const [requesting, setRequesting] = useState(requestOnOpen);
-  const [fixing, setFixing] = useState(false);
+  const [fixing, setFixing] = useState(requestOnOpen && reviewer && fixable);
   const [fixSent, setFixSent] = useState(false);
   const approve = useApproveStep(batch.id);
 
-  const canRequest = !!step.supplier && (step.status === "PENDING" || step.status === "REJECTED");
-  const submitted = step.status === "SUBMITTED";
   const who = step.submission ? `${shortName(step.submission.name)} · ${dateTime(step.submission.at)}` : step.submittedAt ? dateTime(step.submittedAt) : undefined;
 
   return (
@@ -170,7 +177,7 @@ export function StepPanel({
               tooltipAlign="start"
               variant="secondary"
               className={`px-3 ${fixing ? "bg-accent" : ""}`}
-              disabled={!submitted || fixing}
+              disabled={!fixable || fixing}
               onClick={() => setFixing(true)}
             >
               {t("requestFix")}

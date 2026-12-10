@@ -1057,7 +1057,7 @@ export interface paths {
         put?: never;
         /**
          * Ask the supplier for a correction
-         * @description SUBMITTED → REJECTED with the reason and the fields to mark; then a new link is sent.
+         * @description SUBMITTED → REJECTED with the reason and the fields to mark; then a new link is sent. Approved data can be sent back too (a check found a mismatch) until the batch is published.
          */
         post: operations["rejectStep"];
         delete?: never;
@@ -5620,7 +5620,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["ApiProblem"];
                 };
             };
-            /** @description The step is not submitted (reason STEP_NOT_SUBMITTED) */
+            /** @description The step is neither submitted nor approved, or is the fibre step (reason STEP_NOT_SUBMITTED); the batch is published (BATCH_PUBLISHED) */
             409: {
                 headers: {
                     [name: string]: unknown;

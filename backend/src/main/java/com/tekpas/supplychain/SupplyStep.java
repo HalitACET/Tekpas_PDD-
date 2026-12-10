@@ -173,9 +173,14 @@ public class SupplyStep {
         this.updatedAt = now;
     }
 
-    /** SUBMITTED → REJECTED with the reason and the fields to correct (design v0.4 45, 47b). */
+    /**
+     * SUBMITTED (or APPROVED, before publishing) → REJECTED with the reason and the fields to correct (design v0.4
+     * 45, 47b). An earlier approval no longer holds.
+     */
     public void reject(UUID userId, String reason, List<String> fields, Instant now) {
         this.status = StepStatus.REJECTED;
+        this.approvedBy = null;
+        this.approvedAt = null;
         this.rejectionReason = reason;
         this.rejectionFields = List.copyOf(fields);
         this.rejectedAt = now;
